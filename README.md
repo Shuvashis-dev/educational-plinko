@@ -17,6 +17,14 @@ An interactive Plinko simulator that shows *why the house always wins*. Drop bal
 - **Batch simulation** — auto-drop 100 balls to see distributions form fast
 - **Animated physics** — ball paths are pre-computed from the binomial model, then animated over the pegboard
 
+## Architecture: Animation Without a Physics Engine
+
+The board can animate 100+ balls at 60 FPS because it never simulates physics. When you drop a ball, `simulate_drop()` samples the binomial model and decides the outcome **before anything moves**. The L/R path is compiled into a list of peg waypoints once at spawn, and each frame the ball's position is a closed-form parametric curve — parabolic arcs, gravity easing, squash & stretch — instead of collision detection or rigid-body integration. Cost per ball per frame is O(1), independent of board size.
+
+![Architecture diagram](assets/architecture.png)
+
+*Regenerate the diagram with `python tools/generate_architecture_diagram.py`.*
+
 ## The Math
 
 Each ball hits `n` pegs and bounces left or right with probability `(1 - p)` / `p`. The slot it lands in follows a **binomial distribution**:
@@ -70,8 +78,11 @@ Rows, risk level, bet amount, balls per drop, and center bias are adjustable fro
 │   ├── distribution_chart.py# Actual vs theoretical distribution
 │   ├── stats_panel.py       # Math analysis and session statistics
 │   └── history_panel.py     # Recent drops and P/L chart
+├── tools/
+│   └── generate_architecture_diagram.py  # Rebuilds assets/architecture.png
 └── assets/
-    └── theme.json           # pygame-gui theme
+    ├── theme.json           # pygame-gui theme
+    └── architecture.png     # Architecture diagram
 ```
 
 ## Verifying the Install
