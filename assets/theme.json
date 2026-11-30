@@ -1,0 +1,28 @@
+{
+    "defaults": {
+        "colours": {
+            "dark_bg": "#1a1a2e",
+            "normal_bg": "#16213e",
+            "hovered_bg": "#0f3460",
+            "selected_bg": "#e94560",
+            "active_bg": "#0f3460",
+            "disabled_bg": "#2a2a3e",
+            "normal_text": "#ffffff",
+            "hovered_text": "#ffffff",
+            "selected_text": "#ffffff",
+            "disabled_text": "#666666",
+            "normal_border": "#0f3460",
+            "hovered_border": "#e94560",
+            "link_text": "#53a8b6",
+            "link_hover": "#79c2d0",
+            "text_shadow": "#000000"
+        }
+    },
+    "#drop_button": {
+        "colours": {
+            "normal_bg": "#00b894",
+            "hovered_bg": "#00d9a3",
+            "active_bg": "#009975"
+        }
+    }
+}
